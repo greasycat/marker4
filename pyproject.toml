@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "marker4"
+version = "0.1.0"
+description = "Robust 4-bit visual marker encoder, decoder, simulator, and benchmark CLI"
+readme = "docs/spec.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "marker4 contributors" }]
+dependencies = [
+    "numpy>=2.1",
+    "Pillow>=10.4",
+    "opencv-python-headless>=4.10",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+]
+
+[project.scripts]
+marker4 = "marker4.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
